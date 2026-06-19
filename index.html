@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Arun Ganji — Curriculum Vitae</title>
+<style>
+  :root{
+    --ink:#1a2330;
+    --ink-soft:#4b5563;
+    --paper:#faf8f4;
+    --panel:#ffffff;
+    --rule:#dcd6c9;
+    --maroon:#7a2e2e;
+    --maroon-deep:#5a1f1f;
+    --gold:#9c7a3c;
+    --link:#1f4e63;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Iowan Old Style","Georgia",serif;
+    line-height:1.55;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 28px 80px;}
+
+  /* ===== HEADER ===== */
+  header{
+    padding:56px 0 36px;
+    text-align:center;
+    border-bottom:3px solid var(--maroon);
+    margin-bottom:8px;
+    position:relative;
+  }
+  .photo{
+    width:128px;
+    height:128px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid var(--maroon);
+    box-shadow:0 2px 10px rgba(0,0,0,0.15);
+    margin-bottom:18px;
+  }
+  .eyebrow{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    font-size:11px;
+    color:var(--gold);
+    margin-bottom:14px;
+  }
+  h1{
+    font-size:44px;
+    margin:0 0 8px;
+    letter-spacing:.01em;
+    font-weight:600;
+    color:var(--maroon-deep);
+  }
+  .role{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:15px;
+    color:var(--ink-soft);
+    font-style:italic;
+    margin-bottom:22px;
+  }
+  .contact{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  .contact a{color:var(--link);text-decoration:none;border-bottom:1px solid transparent;}
+  .contact a:hover{border-bottom-color:var(--link);}
+  .sep{color:var(--rule);margin:0 8px;}
+
+  .profiles{
+    margin-top:18px;
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+  }
+  .pill{
+    font-size:12px;
+    letter-spacing:.03em;
+    padding:6px 14px;
+    border:1px solid var(--maroon);
+    border-radius:999px;
+    color:var(--maroon-deep);
+    text-decoration:none;
+    transition:background .15s, color .15s;
+  }
+  .pill:hover{background:var(--maroon);color:#fff;}
+
+  /* ===== NAV (signature element) ===== */
+  nav{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:0;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:12px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    padding:18px 0 40px;
+    border-bottom:1px solid var(--rule);
+    margin-bottom:8px;
+  }
+  nav a{
+    color:var(--ink-soft);
+    text-decoration:none;
+    padding:6px 14px;
+    border-right:1px solid var(--rule);
+  }
+  nav a:last-child{border-right:none;}
+  nav a:hover{color:var(--maroon-deep);}
+
+  /* ===== SECTIONS ===== */
+  section{padding:38px 0;border-bottom:1px solid var(--rule);}
+  section:last-of-type{border-bottom:none;}
+  .sec-label{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:11px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:6px;
+  }
+  h2{
+    font-size:24px;
+    margin:0 0 20px;
+    color:var(--maroon-deep);
+    font-weight:600;
+  }
+  p.lead{color:var(--ink-soft);max-width:640px;}
+
+  .entry{margin-bottom:22px;}
+  .entry:last-child{margin-bottom:0;}
+  .entry-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:6px 16px;
+  }
+  .entry-title{font-weight:600;font-size:18px;}
+  .entry-date{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    white-space:nowrap;
+  }
+  .entry-org{
+    margin-top:2px;
+  }
+  .entry-org a{
+    color:var(--link);
+    text-decoration:none;
+    border-bottom:1px dotted var(--link);
+  }
+  .entry-org a:hover{border-bottom-style:solid;}
+  .thesis{
+    margin-top:6px;
+    font-size:14.5px;
+    color:var(--ink-soft);
+    font-style:italic;
+  }
+  .visit{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:11px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:#fff;
+    background:var(--maroon);
+    padding:3px 10px;
+    border-radius:3px;
+    text-decoration:none;
+    margin-top:8px;
+  }
+  .visit:hover{background:var(--maroon-deep);}
+  .visit svg{width:10px;height:10px;}
+
+  ul.list{margin:0;padding-left:0;list-style:none;}
+  ul.list li{
+    position:relative;
+    padding-left:20px;
+    margin-bottom:11px;
+    font-size:15.5px;
+  }
+  ul.list li::before{
+    content:"—";
+    position:absolute;left:0;top:0;
+    color:var(--gold);
+  }
+
+  /* Publications */
+  .pub{
+    margin-bottom:18px;
+    padding-bottom:18px;
+    border-bottom:1px dashed var(--rule);
+  }
+  .pub:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+  .pub-title{font-size:16px;font-weight:600;margin-bottom:4px;}
+  .pub-meta{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:13px;
+    color:var(--ink-soft);
+    margin-bottom:8px;
+  }
+  .pub-link{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:12px;
+    letter-spacing:.03em;
+    color:var(--link);
+    text-decoration:none;
+    border:1px solid var(--link);
+    padding:4px 11px;
+    border-radius:3px;
+  }
+  .pub-link:hover{background:var(--link);color:#fff;}
+  .pub-link svg{width:10px;height:10px;}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;}
+  @media (max-width:680px){
+    .grid2{grid-template-columns:1fr;}
+    h1{font-size:32px;}
+    .entry-top{flex-direction:column;}
+  }
+
+  .badge-row{display:flex;flex-wrap:wrap;gap:10px;}
+  .badge{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:13px;
+    background:var(--panel);
+    border:1px solid var(--rule);
+    padding:8px 14px;
+    border-radius:4px;
+  }
+
+  footer{
+    text-align:center;
+    padding:36px 0 10px;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img class="photo" src="data:image/jpeg;base64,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" alt="Dr. Arun Ganji">
+    <div class="eyebrow">Curriculum Vitae</div>
+    <h1>Dr. Arun Ganji</h1>
+    <div class="role">Ph.D. (CSE) &nbsp;·&nbsp; Associate Professor, Computer Science &amp; Engineering</div>
+    <div class="contact">
+      H. No. 1-6-407, Road No. 41B, Chaitanyapuri, Hyderabad, Telangana
+      <br>
+      +91 92465 45486
+      <span class="sep">|</span>
+      <a href="mailto:arun.ganji@gmail.com">arun.ganji@gmail.com</a>
+      <span class="sep">|</span>
+      <a href="mailto:garuncse@vbithyd.ac.in">garuncse@vbithyd.ac.in</a>
+    </div>
+    <div class="profiles">
+      <a class="pill" href="https://orcid.org/my-orcid?orcid=0000-0003-4607-0357" target="_blank" rel="noopener">ORCID</a>
+      <a class="pill" href="https://www.scopus.com/authid/detail.uri?authorId=57638929200" target="_blank" rel="noopener">Scopus</a>
+      <a class="pill" href="https://scholar.google.com/citations?hl=en&user=mh5tehsAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="pill" href="https://www.researchgate.net/profile/Arun-Ganji?ev=hdr_xprf" target="_blank" rel="noopener">ResearchGate</a>
+      <a class="pill" href="https://vidwan.inflibnet.ac.in/myprofile#personal_information_panel" target="_blank" rel="noopener">Vidwan-ID</a>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#objective">Objective</a>
+    <a href="#education">Education</a>
+    <a href="#experience">Experience</a>
+    <a href="#responsibilities">Responsibilities</a>
+    <a href="#research">Research</a>
+    <a href="#publications">Publications</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#fdp">FDPs</a>
+    <a href="#membership">Memberships</a>
+  </nav>
+
+  <!-- OBJECTIVE -->
+  <section id="objective">
+    <div class="sec-label">01 — Profile</div>
+    <h2>Career Objective</h2>
+    <p class="lead">Accomplished Computer Science &amp; Engineering academician with 17+ years of teaching, research, and academic leadership experience, seeking to contribute as Associate Professor at a Deemed-to-be-University. Proven track record in curriculum development, accreditation processes (NBA/NAAC), student mentorship culminating in national hackathon wins, and active research in Machine Learning, IoT, and Healthcare Analytics — backed by a recently completed Ph.D. and a consistent publication record in peer-reviewed journals and IEEE conferences.</p>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="sec-label">02 — Academics</div>
+    <h2>Educational Qualifications</h2>
+
+    <div class="entry">
+      <div class="entry-top">
+        <div class="entry-title">Ph.D. in Computer Science &amp; Engineering</div>
+        <div class="entry-date">September 2025</div>
+      </div>
+      <div class="entry-org">
+        <a href="https://drmgrdu.ac.in/" target="_blank" rel="noopener">Dr. M.G.R. Educational and Research Institute, Chennai</a>
+      </div>
+      <div class="thesis">Thesis: "A Novel Approach for Identification of Metabolic Health Hazards from Endocrine Dysfunctions Using Adaptive Moving Window Regression and Federated Learning Techniques"</div>
+      <a class="visit" href="https://drmgrdu.ac.in/" target="_blank" rel="noopener">Visit university site ↗</a>
+    </div>
+
+    <div class="entry">
+      <div class="entry-top">
+        <div class="entry-title">M.Tech in Computer Science &amp; Engineering</div>
+        <div class="entry-date">May 2008</div>
+      </div>
+      <div class="entry-org">
+        <a href="https://jntuh.ac.in/" target="_blank" rel="noopener">Jawaharlal Nehru Technological University, Hyderabad (JNTUH)</a>
+      </div>
+      <a class="visit" href="https://jntuh.ac.in/" target="_blank" rel="noopener">Visit university site ↗</a>
+    </div>
+
+    <div class="entry">
+      <div class="entry-top">
+        <div class="entry-title">B.Tech in Computer Science &amp; Engineering</div>
+        <div class="entry-date">2005</div>
+      </div>
+      <div class="entry-org">
+        <a href="https://mist.edu.in/" target="_blank" rel="noopener">Mother Teresa Institute of Science and Technology, JNTUH</a>
+      </div>
+      <a class="visit" href="https://mist.edu.in/" target="_blank" rel="noopener">Visit college site ↗</a>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="sec-label">03 — Career</div>
+    <h2>Professional Experience</h2>
+
+    <div class="entry">
+      <div class="entry-top">
+        <div class="entry-title">Associate Professor, Department of CSE</div>
+        <div class="entry-date">Aug 2009 – Present</div>
+      </div>
+      <div class="entry-org">
+        <a href="https://www.vbithyd.ac.in/" target="_blank" rel="noopener">Vignana Bharathi Institute of Technology (VBIT), Hyderabad</a>
+      </div>
+      <ul class="list" style="margin-top:14px;">
+        <li>Teach core and advanced CSE courses; mentor undergraduate research and capstone projects.</li>
+        <li>Serve as Academic Coordinator, leading NBA, NAAC, IQAC, IIIC, and EDC initiatives at the department/institute level.</li>
+        <li>Coordinate Curriculum Development Cell (CDC) activities and oversee IT Infrastructure as in-charge.</li>
+        <li>Guided student teams to 1st Prize at Smart India Hackathon 2018 and 2019 (Software Edition), and a shortlisted project in Hardware Edition (2019).</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-top">
+        <div class="entry-title">Assistant Professor, Department of CSE</div>
+        <div class="entry-date">Aug 2008 – Aug 2009</div>
+      </div>
+      <div class="entry-org">Medak College of Engineering &amp; Technology, Hyderabad</div>
+    </div>
+  </section>
+
+  <!-- RESPONSIBILITIES -->
+  <section id="responsibilities">
+    <div class="sec-label">04 — Leadership</div>
+    <h2>Academic &amp; Administrative Responsibilities</h2>
+    <div class="badge-row">
+      <div class="badge">Academic Coordinator</div>
+      <div class="badge">NBA / NAAC / IQAC / IIIC / EDC Coordinator</div>
+      <div class="badge">Curriculum Development Cell (CDC) Coordinator</div>
+      <div class="badge">IT Infrastructure In-Charge</div>
+      <div class="badge">Research Coordinator &amp; Incubation Cell Head, Hindustan University</div>
+    </div>
+  </section>
+
+  <!-- RESEARCH INTERESTS -->
+  <section id="research">
+    <div class="sec-label">05 — Focus Areas</div>
+    <h2>Research Interests</h2>
+    <div class="badge-row">
+      <div class="badge">Machine Learning &amp; Data Mining</div>
+      <div class="badge">Internet of Things (IoT)</div>
+      <div class="badge">Web Application Development</div>
+      <div class="badge">Healthcare Analytics &amp; Federated Learning</div>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section id="publications">
+    <div class="sec-label">06 — Scholarship</div>
+    <h2>Research Publications</h2>
+
+    <div class="pub">
+      <div class="pub-title">Hybrid Machine Learning Framework with Data Analytics Model for Privacy-Preserved Intelligent Predictive Maintenance in Healthcare IoT</div>
+      <div class="pub-meta">Journal of Computer Science, Vol. 21, No. 1, 2025, pp. 1–12</div>
+      <a class="pub-link" href="https://doi.org/10.3844/jcssp.2025.1.12" target="_blank" rel="noopener">Open journal article ↗</a>
+    </div>
+
+    <div class="pub">
+      <div class="pub-title">Security Level Key Management Methodologies in IoT Mode Operations</div>
+      <div class="pub-meta">International Journal of Intelligent Systems and Applications in Engineering, 12(3), 1305–1314</div>
+      <a class="pub-link" href="https://ijisae.org/index.php/IJISAE/article/view/5521" target="_blank" rel="noopener">Open journal article ↗</a>
+    </div>
+
+    <div class="pub">
+      <div class="pub-title">Automated Diagnosis of Heart &amp; Liver Disease Using Machine Learning Framework</div>
+      <div class="pub-meta">African Journal of Biological Sciences (AFJBS), Vol. 6, Issue 5, 2024, pp. 10261–10269</div>
+      <a class="pub-link" href="https://doi.org/10.48047/AFJBS.6.5.2024.10261-10269" target="_blank" rel="noopener">Open journal article ↗</a>
+    </div>
+
+    <div class="pub">
+      <div class="pub-title">Knowledge Challenges and Responses in the Internet of Technologies</div>
+      <div class="pub-meta">IEEE Xplore, 2022 · INSPEC Accession No. 21689015</div>
+      <a class="pub-link" href="https://doi.org/10.1109/ACCAI53970.2022.9752644" target="_blank" rel="noopener">Open journal article ↗</a>
+    </div>
+
+    <div class="pub">
+      <div class="pub-title">International Conference on Advances in Computing, Communication and Applied Informatics (ACCAI)</div>
+      <div class="pub-meta">Conference Proceedings</div>
+      <a class="pub-link" href="https://doi.org/10.1109/ACCAI53970" target="_blank" rel="noopener">Open journal article ↗</a>
+    </div>
+
+    <div class="pub">
+      <div class="pub-title">A Novel Learning Formulation in a Unified Min-Max Framework for Computer Aided Diagnosis</div>
+      <div class="pub-meta">IOSR Journal of Computer Engineering (IOSR-JCE), Vol. 13, Issue 2, Jul–Aug 2013</div>
+      <a class="pub-link" href="https://www.iosrjournals.org/iosr-jce/" target="_blank" rel="noopener">Open journal site ↗</a>
+    </div>
+
+    <div class="pub">
+      <div class="pub-title">Detection of Intruders and Flooding in VoIP Using IDS, Jacobson Fast and Hellinger Distance Algorithms</div>
+      <div class="pub-meta">IOSR Journal of Computer Engineering (IOSR-JCE), Vol. 2, Issue 2, Jul–Aug 2012, pp. 30–36</div>
+      <a class="pub-link" href="https://www.iosrjournals.org/iosr-jce/" target="_blank" rel="noopener">Open journal site ↗</a>
+    </div>
+
+    <div class="pub">
+      <div class="pub-title">Different Security Key Management Implementations in IoT Mode Operations</div>
+      <div class="pub-meta">Intelligent Decision Technologies — communicated and accepted</div>
+      <a class="pub-link" href="https://ospress.com/catalog/journals/intelligent-decision-technologies" target="_blank" rel="noopener">Open journal site ↗</a>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements">
+    <div class="sec-label">07 — Recognition</div>
+    <h2>Achievements &amp; Honours</h2>
+    <ul class="list">
+      <li>Qualified GATE 2006, All India Rank 2729.</li>
+      <li>Ratified by JNTU Hyderabad, 2013.</li>
+      <li>Mentored final-year project team to win the state-level IBM TGM (The Great Mind) Challenge.</li>
+      <li>Guided student team to 1st Prize, Smart India Hackathon 2019, Software Edition.</li>
+      <li>Guided student team to a shortlisted project, Smart India Hackathon 2019, Hardware Edition.</li>
+      <li>Guided student team to 1st Prize, Smart India Hackathon 2018, Software Edition.</li>
+    </ul>
+  </section>
+
+  <!-- FDPs -->
+  <section id="fdp">
+    <div class="sec-label">08 — Continuing Education</div>
+    <h2>Faculty Development Programs, Workshops &amp; Seminars</h2>
+    <div class="grid2">
+      <ul class="list">
+        <li>Exploring Blockchain and Generative AI for Future-Ready Curricula, VBIT (04–09 Nov 2024)</li>
+        <li>ATAL FDP on "Engineering Sustainability"</li>
+        <li>ATAL FDP on "Internet of Things"</li>
+        <li>ATAL FDP on "Smart Applications by IoT"</li>
+        <li>Webinar on "Introduction to Artificial Intelligence"</li>
+      </ul>
+      <ul class="list">
+        <li>FDP on Cloud Infrastructure and Virtualization, VBIT</li>
+        <li>Design Aspects in IoT, JNTUH</li>
+        <li>Machine Learning Using Python, VBIT</li>
+        <li>J-Hub Mentor Training Program, JNTUH</li>
+        <li>Guest Lecture on "Calmness of the Mind – The Need of the Hour" by SAMWAD</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- MEMBERSHIPS -->
+  <section id="membership">
+    <div class="sec-label">09 — Affiliations</div>
+    <h2>Professional Memberships</h2>
+    <div class="badge-row">
+      <div class="badge">ACSIT — Life Member</div>
+      <div class="badge">Indian Society of Systems for Science and Engineering</div>
+      <div class="badge">SDIWC</div>
+      <div class="badge">IRED</div>
+      <div class="badge">IACSIT</div>
+      <div class="badge">IAENG</div>
+    </div>
+  </section>
+
+  <footer>
+    Curriculum Vitae of Dr. Arun Ganji — prepared for academic application purposes.
+  </footer>
+
+</div>
+</body>
+</html>
